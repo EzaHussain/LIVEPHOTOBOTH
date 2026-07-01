@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-panel: var(--theme-panel);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-accent-hover: var(--theme-accent-hover);
+  --color-theme-text-light: var(--theme-text-light);
+  --color-theme-text-cream: var(--theme-text-cream);
+  --color-theme-marquee-on: var(--theme-marquee-on);
+  --color-theme-marquee-off: var(--theme-marquee-off);
+
+  --font-bebas: var(--font-bebas-neue), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), Courier, monospace;
+  --font-sans: var(--font-work-sans), sans-serif;
+
+  --animate-marquee-blink-odd: marquee-blink-odd 1.2s steps(1, end) infinite;
+  --animate-marquee-blink-even: marquee-blink-even 1.2s steps(1, end) infinite;
+}
+
+/* Animations */
+@keyframes marquee-blink-odd {
+  0%, 100% {
+    background-color: var(--theme-marquee-on);
+    box-shadow: 0 0 8px var(--theme-marquee-on), 0 0 16px var(--theme-marquee-on);
+    opacity: 1;
+  }
+  50% {
+    background-color: var(--theme-marquee-off);
+    box-shadow: none;
+    opacity: 0.35;
+  }
+}
+
+@keyframes marquee-blink-even {
+  0%, 100% {
+    background-color: var(--theme-marquee-off);
+    box-shadow: none;
+    opacity: 0.35;
+  }
+  50% {
+    background-color: var(--theme-marquee-on);
+    box-shadow: 0 0 8px var(--theme-marquee-on), 0 0 16px var(--theme-marquee-on);
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Base Theme Configurations */
+:root {
+  /* Default Theme: Blush (White, Pink & Black Minimalist) */
+  --theme-bg: #FFFFFF;
+  --theme-panel: #FFF0F2;
+  --theme-accent: #000000;
+  --theme-accent-hover: #FF4D6D;
+  --theme-text-light: #111111;
+  --theme-text-cream: #FFF0F2;
+  --theme-marquee-on: #FF4D6D;
+  --theme-marquee-off: #FFCCD5;
+}
+
+/* Specific Theme Override Classes */
+.theme-blush {
+  --theme-bg: #FFFFFF;
+  --theme-panel: #FFF0F2;
+  --theme-accent: #000000;
+  --theme-accent-hover: #FF4D6D;
+  --theme-text-light: #111111;
+  --theme-text-cream: #FFF0F2;
+  --theme-marquee-on: #FF4D6D;
+  --theme-marquee-off: #FFCCD5;
+}
+
+.theme-noir {
+  --theme-bg: #FFFFFF;
+  --theme-panel: #F4F4F5;
+  --theme-accent: #18181B;
+  --theme-accent-hover: #71717A;
+  --theme-text-light: #18181B;
+  --theme-text-cream: #E4E4E7;
+  --theme-marquee-on: #18181B;
+  --theme-marquee-off: #E4E4E7;
+}
+
+.theme-mint {
+  --theme-bg: #F0FDF4;
+  --theme-panel: #E8F5E9;
+  --theme-accent: #166534;
+  --theme-accent-hover: #2E7D32;
+  --theme-text-light: #1B5E20;
+  --theme-text-cream: #FFF8E1;
+  --theme-marquee-on: #4CAF50;
+  --theme-marquee-off: #C8E6C9;
+}
+
+.theme-sky {
+  --theme-bg: #F0F9FF;
+  --theme-panel: #E0F2FE;
+  --theme-accent: #075985;
+  --theme-accent-hover: #0284C7;
+  --theme-text-light: #0F172A;
+  --theme-text-cream: #F1F5F9;
+  --theme-marquee-on: #0EA5E9;
+  --theme-marquee-off: #BAE6FD;
+}
+
+.theme-amber {
+  --theme-bg: #FEF3C7;
+  --theme-panel: #FFFBEB;
+  --theme-accent: #78350F;
+  --theme-accent-hover: #B45309;
+  --theme-text-light: #451A03;
+  --theme-text-cream: #FFFDEB;
+  --theme-marquee-on: #F59E0B;
+  --theme-marquee-off: #FEF3C7;
+}
+
+/* Global Reset overrides */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text-light);
+  font-family: var(--font-work-sans), sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for Vintage feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent-hover);
+}
